@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tedesco B2 - Modulo 4</title>
+<style>
+  body { font-family: sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 15px; }
+  .header { background: #581c87; color: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; text-align: center; }
+  .header h1 { margin: 0; font-size: 1.3rem; }
+  .header p { margin: 5px 0 0 0; font-size: 0.9rem; color: #f3e8ff; }
+  .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; }
+  h2 { margin-top: 0; font-size: 1.1rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  button { background: #2563eb; color: white; border: none; padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; font-weight: bold; margin: 4px 2px; }
+  .btn-outline { background: #e2e8f0; color: #1e293b; }
+  .btn-success { background: #16a34a; }
+  .word-bank, .sentence-box { min-height: 45px; border: 2px dashed #cbd5e1; padding: 8px; border-radius: 8px; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; background: #f8fafc; }
+  .word-chip { background: #7e22ce; color: white; padding: 6px 12px; border-radius: 20px; font-weight: bold; }
+  .feedback { font-weight: bold; margin-top: 8px; }
+  .ok { color: #16a34a; }
+  .err { color: #dc2626; }
+  .grammar-box { background: #faf5ff; border-left: 4px solid #9333ea; padding: 10px; font-size: 0.95rem; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🇩🇪 Livello B2 • Modulo 4</h1>
+  <p>Verbi con Preposizione Fissa e Pronomi Avverbiali</p>
+</div>
+
+<div class="card">
+  <h2>1. Grammatica e Sintassi</h2>
+  <div class="grammar-box">
+    <strong>Verbi con Preposizione e Composti con da(r)- / wo(r)-:</strong><br>
+    Molti verbi richiedono una preposizione specifica e un caso preciso: <em>sich interessieren <b>für + Acc.</b></em> (interessarsi a), <em>sich freuen <b>auf + Acc.</b></em> (non vedere l'ora di), <em>träumen <b>von + Dat.</b></em> (sognare di).<br>
+    • <b>Per cose o intere frasi:</b> non si usa il pronome personale, ma <b>da(r) + preposizione</b> (si aggiunge una <b>-r-</b> se la preposizione inizia per vocale)!<br>
+    <em>Esempi:</em> Ich freue mich <b>darauf</b>, dich zu sehen (Non vedo l'ora di vederti). / <b>Wofür</b> interessierst du dich? (A cosa ti interessi?).<br>
+    • <b>Per persone:</b> si usa <b>preposizione + pronome personale</b> (es. <em>Ich warte <b>auf ihn</b></em> - Aspetto lui).
+  </div>
+</div>
+
+<div class="card">
+  <h2>2. Lettura e Ascolto</h2>
+  <p id="reading-text" style="font-size:1.1rem; line-height:1.5;">Viele junge Menschen träumen davon, im Ausland wertvolle Berufserfahrungen zu sammeln. Julia interessiert sich besonders für erneuerbare Energien und hat sich erfolgreich um ein Stipendium in Dänemark beworben. Jetzt bereitet sie sich intensiv darauf vor und freut sich riesig auf die neue Herausforderung.</p>
+  <button onclick="speak('reading-text')">🔊 Ascolta il testo</button>
+</div>
+
+<div class="card">
+  <h2>3. Comprensione: Vero o Falso?</h2>
+  <p><strong>1.</strong> Julia si interessa in modo particolare alle energie rinnovabili e ha ottenuto una borsa di studio in Danimarca.</p>
+  <button onclick="checkTF('fb1', true, 'Esatto: interessiert sich besonders für erneuerbare Energien und hat sich erfolgreich um ein Stipendium beworben.')">Vero</button>
+  <button onclick="checkTF('fb1', false, 'Esatto: interessiert sich besonders für erneuerbare Energien und hat sich erfolgreich um ein Stipendium beworben.')">Falso</button>
+  <div id="fb1" class="feedback"></div>
+
+  <p style="margin-top:15px;"><strong>2.</strong> Julia ha paura della nuova sfida e non si sta preparando.</p>
+  <button onclick="checkTF('fb2', false, 'Falso, si prepara intensamente e non vede l\'ora di affrontare la sfida (bereitet sie sich intensiv darauf vor und freut sich riesig auf die neue Herausforderung).')">Vero</button>
+  <button onclick="checkTF('fb2', true, 'Falso, si prepara intensamente e non vede l\'ora di affrontare la sfida (bereitet sie sich intensiv darauf vor und freut sich riesig auf die neue Herausforderung).')">Falso</button>
+  <div id="fb2" class="feedback"></div>
+</div>
+
+<div class="card">
+  <h2>4. Costruisci la frase (Sintassi)</h2>
+  <p style="font-style:italic;">Traduci: "Io non vedo l'ora di vederti." (Ich / freue / mich / darauf, / dich / zu / sehen.)</p>
+  <div id="sentence-box" class="sentence-box"></div>
+  <div id="word-bank" class="word-bank"></div>
+  <button class="btn-success" onclick="checkSentence()">Verifica</button>
+  <button class="btn-outline" onclick="resetSentence()">Azzera</button>
+  <div id="order-feedback" class="feedback"></div>
+</div>
+
+<div class="card">
+  <h2>5. Esercizio di Pronuncia</h2>
+  <p>Ascolta e ripeti al microfono:</p>
+  <p id="target-phrase" style="font-size:1.1rem; font-weight:bold; color:#581c87;">Viele junge Menschen träumen davon, im Ausland Berufserfahrungen zu sammeln.</p>
+  <button onclick="speak('target-phrase')">🔊 Ascolta</button>
+  <button class="btn-success" onclick="startRecognition()">🎤 Parla ora</button>
+  <div id="speech-feedback" class="feedback"></div>
+</div>
+
+<script>
+const targetSentence = "Ich freue mich darauf, dich zu sehen.";
+const initialWords = ["sehen.", "mich", "darauf,", "Ich", "zu", "freue", "dich"];
+let bank = initialWords.slice();
+let built = [];
+
+function renderWords() {
+  const bDiv = document.getElementById('word-bank');
+  const sDiv = document.getElementById('sentence-box');
+  bDiv.innerHTML = '';
+  sDiv.innerHTML = '';
+
+  for (let i = 0; i < bank.length; i++) {
+    const w = bank[i];
+    const chip = document.createElement('span');
+    chip.className = 'word-chip';
+    chip.innerText = w;
+    chip.onclick = function() { built.push(w); bank.splice(i, 1); renderWords(); };
+    bDiv.appendChild(chip);
+  }
+
+  for (let i = 0; i < built.length; i++) {
+    const w = built[i];
+    const chip = document.createElement('span');
+    chip.className = 'word-chip';
+    chip.style.background = '#0f172a';
+    chip.innerText = w;
+    chip.onclick = function() { bank.push(w); built.splice(i, 1); renderWords(); };
+    sDiv.appendChild(chip);
+  }
+}
+
+function checkTF(id, isCorrect, msg) {
+  const el = document.getElementById(id);
+  if (isCorrect) {
+    el.innerHTML = "✅ Esatto! " + msg;
+    el.className = "feedback ok";
+  } else {
+    el.innerHTML = "❌ Sbagliato. " + msg;
+    el.className = "feedback err";
+  }
+}
+
+function checkSentence() {
+  const fb = document.getElementById('order-feedback');
+  if (built.join(' ') === targetSentence) {
+    fb.innerHTML = "✅ Perfetto! Pronome avverbiale 'darauf,' che anticipa la frase infinitiva 'dich zu sehen.'!";
+    fb.className = "feedback ok";
+    speakText(targetSentence);
+  } else {
+    fb.innerHTML = "❌ Ordine non corretto. Ricorda: Ich freue mich darauf, + dich + zu sehen.";
+    fb.className = "feedback err";
+  }
+}
+
+function resetSentence() {
+  bank = initialWords.slice();
+  built = [];
+  document.getElementById('order-feedback').innerHTML = '';
+  renderWords();
+}
+
+function speak(elementId) {
+  const text = document.getElementById(elementId).innerText;
+  speakText(text);
+}
+
+function speakText(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+
+function startRecognition() {
+  const fb = document.getElementById('speech-feedback');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    fb.innerHTML = "⚠️ Microfono non supportato in questa anteprima.";
+    fb.className = "feedback err";
+    return;
+  }
+  const r = new SR();
+  r.lang = 'de-DE';
+  fb.innerHTML = "🎙️ Sto ascoltando... parla ora!";
+  r.onresult = function(e) {
+    const tr = e.results.item(0).item(0).transcript;
+    const sp = tr.toLowerCase().replace(/[.,!?]/g, '').trim();
+    const tg = document.getElementById('target-phrase').innerText.toLowerCase().replace(/[.,!?]/g, '').trim();
+    if (sp === tg) {
+      fb.innerHTML = "✅ Ottima pronuncia! Ho capito: " + tr;
+      fb.className = "feedback ok";
+    } else {
+      fb.innerHTML = "⚠️ Ho capito: " + tr + ". Riprova.";
+      fb.className = "feedback err";
+    }
+  };
+  r.onerror = function() { 
+  fb.innerHTML = "❌ Errore microfono o permessi negati."; 
+  fb.className = "feedback err"; };
+  r.start();
+}
+
+renderWords();
+</script>
+<div id="auto-nav" style="display:flex; gap:10px; margin-top:20px; margin-bottom:20px;"></div>
+<script>
+(function() {
+  const ordine = [
+    "a1_m1.html","a1_m2.html","a1_m3.html","a1_m4.html","a1_m5.html","a1_test.html",
+    "a2_m1.html","a2_m2.html","a2_m3.html","a2_m4.html","a2_m5.html","a2_test.html",
+    "b1_m1.html","b1_m2.html","b1_m3.html","b1_m4.html","b1_m5.html","b1_test.html",
+    "b2_m1.html","b2_m2.html","b2_m3.html","b2_m4.html","b2_m5.html","b2_test.html",
+    "c1_m1.html","c1_m2.html","c1_m3.html","c1_m4.html","c1_m5.html","c1_test.html",
+    "c2_m1.html","c2_m2.html","c2_m3.html","c2_m4.html","c2_m5.html","c2_test.html"
+  ];
+  const fileAttuale = window.location.pathname.split("/").pop();
+  const pos = ordine.indexOf(fileAttuale);
+  const nav = document.getElementById("auto-nav");
+  let html = '<a href="index.html" style="flex:1; text-align:center; background:#334155; color:white; text-decoration:none; padding:12px; border-radius:8px; font-weight:bold;">🏠 Indice</a>';
+  if (pos !== -1 && pos < ordine.length - 1) {
+    html += '<a href="' + ordine[pos + 1] + '" style="flex:2; text-align:center; background:#16a34a; color:white; text-decoration:none; padding:12px; border-radius:8px; font-weight:bold;">Prossimo Modulo ➡️</a>';
+  }
+  nav.innerHTML = html;
+})();
+</script>
+<div id="progress-box" style="margin-top:10px; margin-bottom:20px;"></div>
+<script>
+(function() {
+  const ordine = [
+    "a1_m1.html","a1_m2.html","a1_m3.html","a1_m4.html","a1_m5.html","a1_test.html",
+    "a2_m1.html","a2_m2.html","a2_m3.html","a2_m4.html","a2_m5.html","a2_test.html",
+    "b1_m1.html","b1_m2.html","b1_m3.html","b1_m4.html","b1_m5.html","b1_test.html",
+    "b2_m1.html","b2_m2.html","b2_m3.html","b2_m4.html","b2_m5.html","b2_test.html",
+    "c1_m1.html","c1_m2.html","c1_m3.html","c1_m4.html","c1_m5.html","c1_test.html",
+    "c2_m1.html","c2_m2.html","c2_m3.html","c2_m4.html","c2_m5.html","c2_test.html"
+  ];
+  const file = window.location.pathname.split("/").pop();
+  const pos = ordine.indexOf(file);
+  
+  // 1. Aggiunge pulsante Precedente
+  const nav = document.getElementById("auto-nav");
+  if (nav && pos > 0) {
+    nav.insertAdjacentHTML("afterbegin", '<a href="' + ordine[pos - 1] + '" style="flex:1; text-align:center; background:#475569; color:white; text-decoration:none; padding:12px; border-radius:8px; font-weight:bold;">⬅️ Prec.</a>');
+  }
+
+  // 2. Gestione salvezza progressi
+  if (pos !== -1) {
+    let prog = JSON.parse(localStorage.getItem("tedesco_prog") || "{}");
+    const box = document.getElementById("progress-box");
+
+    function aggiornaBtn() {
+      if (prog[file]) {
+        box.innerHTML = '<button onclick="toggleProg()" style="width:100%; background:#16a34a; color:white; border:none; padding:12px; border-radius:8px; font-size:1rem; font-weight:bold;">✅ Modulo Completato (Tocca per annullare)</button>';
+      } else {
+        box.innerHTML = '<button onclick="toggleProg()" style="width:100%; background:#0284c7; color:white; border:none; padding:12px; border-radius:8px; font-size:1rem; font-weight:bold;">☑️ Segna modulo come completato</button>';
+      }
+    }
+
+    window.toggleProg = function() {
+      prog[file] = !prog[file];
+      localStorage.setItem("tedesco_prog", JSON.stringify(prog));
+      aggiornaBtn();
+    };
+
+    // Segna completato in automatico quando si risolve l'esercizio di sintassi
+    const oldCheck = window.checkSentence;
+    if (typeof oldCheck === "function") {
+      window.checkSentence = function() {
+        oldCheck();
+        const fb = document.getElementById("order-feedback");
+        if (fb && fb.className.indexOf("ok") !== -1) {
+          prog[file] = true;
+          localStorage.setItem("tedesco_prog", JSON.stringify(prog));
+          aggiornaBtn();
+        }
+      };
+    }
+    aggiornaBtn();
+  }
+})();
+</script>
+<div style="margin-top:10px; margin-bottom:20px;">
+  <button onclick="apriExtra()" style="width:100%; background:#6d28d9; color:white; border:none; padding:12px; border-radius:8px; font-size:0.95rem; font-weight:bold;">📚 Verbi Irregolari & Preposizioni</button>
+</div>
+<script>
+function apriExtra() {
+  localStorage.setItem("ultimo_modulo", window.location.pathname.split("/").pop());
+  window.location.href = "extra.html";
+}
+</script>
+<script>
+(function() {
+  const f = decodeURIComponent(window.location.pathname).split("/").pop().toLowerCase();
+  const db = {
+    "b2_m1.html": ["Il lavoro da remoto è fortemente aumentato negli ultimi anni. Da un lato si risparmiano così sia prezioso tempo per gli spostamenti sia spese di viaggio. Dall'altro lato questa forma di lavoro porta con sé non solo vantaggi, ma anche sfide: si ha certamente più flessibilità nella quotidianità, ma lo scambio personale nel team va spesso perduto. Perciò oggi molte aziende preferiscono un modello ibrido.", "Si ha certamente più flessibilità, ma lo scambio personale va spesso perduto."],
+    "b2_m2.html": ["Dopo che Sarah ebbe concluso con successo il suo tirocinio a Berlino, si candidò presso diverse multinazionali. Prima però che firmasse il nuovo contratto di lavoro, negoziò attentamente lo stipendio e i giorni di ferie. Non appena tutti i dettagli furono chiariti, si trasferì definitivamente nella capitale.", "Dopo che Sarah ebbe concluso il suo tirocinio, si candidò presso delle multinazionali."],
+    "b2_m3.html": ["A causa della forte nevicata stamattina in autostrada si sono formate lunghe code. Nonostante le difficili condizioni meteorologiche la maggior parte dei pendolari è riuscita a raggiungere puntualmente il proprio posto di lavoro. Durante il viaggio molti automobilisti hanno ascoltato alla radio le ultime notizie sul traffico per prendere per tempo una deviazione.", "Nonostante le difficili condizioni meteorologiche i pendolari hanno raggiunto puntualmente il loro posto di lavoro."],
+    "b2_m4.html": ["Molti giovani sognano di accumulare preziose esperienze lavorative all'estero. Julia si interessa in modo particolare alle energie rinnovabili e si è candidata con successo per una borsa di studio in Danimarca. Ora vi si prepara intensamente e non vede l'ora di affrontare la nuova sfida.", "Molti giovani sognano di accumulare esperienze lavorative all'estero."],
+    "b2_m5.html": ["Ma dov'è finito Thomas? La riunione è già iniziata dieci minuti fa. Probabilmente sarà di nuovo bloccato nel traffico, perché stamattina in autostrada c'è stato un incidente. Oppure non avrà semplicemente sentito la sveglia. Entro la pausa pranzo però sarà sicuramente arrivato in ufficio.", "Entro la pausa pranzo sarà sicuramente arrivato in ufficio."],
+    "b2_test.html": ["Dopo che il gruppo aziendale ebbe pubblicato le nuove linee guida, reagirono con sorpresa sia i dipendenti sia i sindacati. Nonostante lo scetticismo iniziale molti impiegati ora non vedono l'ora di poter lavorare in modo più flessibile. Entro la fine dell'anno la riorganizzazione dovrebbe essere completamente conclusa.", "Nonostante lo scetticismo iniziale molti non vedono l'ora di lavorare in modo più flessibile."]
+  };
+
+  function addTr(idEl, testo) {
+    const el = document.getElementById(idEl);
+    if (!el || !testo) return;
+    const b = document.createElement("button");
+    b.innerText = "🇮🇹 Traduci";
+    b.style.cssText = "background:#0284c7;color:white;border:none;padding:10px 14px;border-radius:8px;font-size:0.95rem;font-weight:bold;margin:4px 2px;";
+    const d = document.createElement("div");
+    d.style.cssText = "display:none;background:#e0f2fe;border-left:4px solid #0284c7;color:#0c4a6e;padding:10px;margin-top:8px;border-radius:6px;";
+    d.innerHTML = "<strong>IT:</strong> " + testo;
+    b.onclick = function() { d.style.display = d.style.display === "none" ? "block" : "none"; };
+    el.parentNode.appendChild(b);
+    el.parentNode.appendChild(d);
+  }
+
+  const riga = db[f];
+  if (riga) {
+    addTr("reading-text", riga[0]);
+    addTr("target-phrase", riga[1]);
+  }
+})();
+</script>
+<script>
+(function() {
+  const f = decodeURIComponent(window.location.pathname).split("/").pop().toLowerCase();
+  const temi = {
+    "b2_m1.html": {
+      titolo: "💼 Lavoro & Riunioni: Argomentare Pro e Contro",
+      frasi: [
+        { de: "Dieser Vorschlag bietet sowohl finanzielle Vorteile als auch mehr Flexibilität.", it: "Questa proposta offre sia vantaggi finanziari sia maggiore flessibilità." },
+        { de: "Zwar ist der Zeitplan knapp, aber das Ziel bleibt realistisch.", it: "È vero che la tabella di marcia è stretta, ma l'obiettivo resta realistico." },
+        { de: "Wir müssen nicht nur die Kosten senken, sondern auch die Qualität sichern.", it: "Dobbiamo non solo ridurre i costi, ma anche garantire la qualità." }
+      ]
+    },
+    "b2_m2.html": {
+      titolo: "✈️ Viaggi & Trattative: Sequenza Temporale",
+      frasi: [
+        { de: "Nachdem wir am Flughafen gelandet waren, fuhren wir direkt ins Hotel.", it: "Dopo che fummo atterrati in aeroporto, andammo direttamente in hotel." },
+        { de: "Bevor Sie den Vertrag unterschreiben, sollten Sie alle Klauseln prüfen.", it: "Prima che Lei firmi il contratto, dovrebbe verificare tutte le clausole." },
+        { de: "Sobald die Bestätigung eingetroffen ist, buchen wir die Tickets.", it: "Non appena sarà arrivata la conferma, prenoteremo i biglietti." }
+      ]
+    },
+    "b2_m3.html": {
+      titolo: "🚆 Viaggi & Imprevisti: Comunicazioni Formali",
+      frasi: [
+        { de: "Wegen eines technischen Defekts hat der Zug heute zwanzig Minuten Verspätung.", it: "A causa di un guasto tecnico il treno oggi ha venti minuti di ritardo." },
+        { de: "Trotz des starken Regens fand die Veranstaltung planmäßig statt.", it: "Nonostante la forte pioggia l'evento si è svolto come previsto." },
+        { de: "Während der gesamten Reise stand uns eine Reiseleiterin zur Seite.", it: "Durante l'intero viaggio ci è stata accanto una guida turistica." }
+      ]
+    },
+    "b2_m4.html": {
+      titolo: "💬 Conversazione & Carriera: Interessi e Aspettative",
+      frasi: [
+        { de: "Ich freue mich schon sehr darauf, mein neues Team kennenzulernen.", it: "Non vedo già l'ora di conoscere il mio nuovo team." },
+        { de: "Wofür interessieren Sie sich in Ihrer Freizeit am meisten?", it: "A cosa si interessa maggiormente nel Suo tempo libero?" },
+        { de: "Wir müssen uns rechtzeitig auf die kommenden Veränderungen vorbereiten.", it: "Dobbiamo prepararci per tempo ai prossimi cambiamenti." }
+      ]
+    },
+    "b2_m5.html": {
+      titolo: "🤝 Ufficio & Ipotesi: Fare Supposizioni",
+      frasi: [
+        { de: "Er dürfte inzwischen am Flughafen angekommen sein.", it: "Nel frattempo dovrebbe essere arrivato in aeroporto." },
+        { de: "Bis Ende der Woche werden wir das Problem sicher gelöst haben.", it: "Entro la fine della settimana avremo sicuramente risolto il problema." },
+        { de: "Das könnte ein Missverständnis gewesen sein.", it: "Questo potrebbe essere stato un malinteso." }
+      ]
+    },
+    "b2_test.html": {
+      titolo: "🌟 Dialogo Pratico di Riepilogo (B2)",
+      frasi: [
+        { de: "Trotz der hohen Anforderungen bin ich davon überzeugt, dass wir Erfolg haben.", it: "Nonostante gli alti requisiti sono convinto che avremo successo." },
+        { de: "Nachdem die Besprechung beendet war, fassten wir die Ergebnisse zusammen.", it: "Dopo che la riunione fu terminata, riassumemmo i risultati." },
+        { de: "Es kommt darauf an, wie schnell wir auf Kundenwünsche reagieren.", it: "Dipende da quanto velocemente reagiamo alle richieste dei clienti." }
+      ]
+    }
+  };
+
+  const dati = temi[f];
+  if (!dati) return;
+
+  const card = document.createElement("div");
+  card.className = "card";
+  let html = "<h2>" + dati.titolo + "</h2>";
+  dati.frasi.forEach(function(item) {
+    html += '<div style="border-bottom:1px solid #e2e8f0;padding:8px 0;">' +
+            '<p style="margin:0 0 4px 0;font-weight:bold;color:#0f172a;">🇩🇪 ' + item.de + '</p>' +
+            '<p style="margin:0 0 6px 0;font-size:0.9rem;color:#475569;">🇮🇹 ' + item.it + '</p>' +
+            '<button onclick="speakText(\'' + item.de.replace(/'/g, "\\'") + '\')" style="padding:6px 10px;font-size:0.85rem;">🔊 Ascolta</button>' +
+            '</div>';
+  });
+  card.innerHTML = html;
+
+  const nav = document.getElementById("auto-nav");
+  if (nav) {
+    nav.parentNode.insertBefore(card, nav);
+  } else {
+    document.body.appendChild(card);
+  }
+})();
+</script>
+<script>
+(function() {
+  const passi = [1.00, 0.75, 0.50, 0.25];
+  let vel = parseFloat(localStorage.getItem("tedesco_vel")) || 1.00;
+
+  window.speakText = function(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "de-DE";
+    u.rate = vel;
+    window.speechSynthesis.speak(u);
+  };
+
+  function aggiornaEtichette() {
+    const btns = document.querySelectorAll(".speed-btn");
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].innerText = "🐢 " + vel.toFixed(2) + "x";
+    }
+  }
+
+  window.cambiaVelocita = function() {
+    const idx = passi.indexOf(vel);
+    vel = passi[(idx + 1) % passi.length];
+    localStorage.setItem("tedesco_vel", vel);
+    aggiornaEtichette();
+  };
+
+  const tuttiBtn = document.querySelectorAll("button");
+  for (let i = 0; i < tuttiBtn.length; i++) {
+    const b = tuttiBtn[i];
+    if (b.innerText && b.innerText.indexOf("Ascolta") !== -1) {
+      const sb = document.createElement("button");
+      sb.type = "button";
+      sb.className = "speed-btn";
+      sb.innerText = "🐢 " + vel.toFixed(2) + "x";
+      sb.style.cssText = "background:#d97706;color:white;border:none;padding:8px 11px;border-radius:8px;font-size:0.88rem;font-weight:bold;margin:4px 2px;";
+      sb.onclick = cambiaVelocita;
+      b.parentNode.insertBefore(sb, b.nextSibling);
+    }
+  }
+})();
+</script>
+<script>
+(function() {
+  const ordine = [
+    "a1_m1.html","a1_m2.html","a1_m3.html","a1_m4.html","a1_m5.html","a1_test.html",
+    "a2_m1.html","a2_m2.html","a2_m3.html","a2_m4.html","a2_m5.html","a2_test.html",
+    "b1_m1.html","b1_m2.html","b1_m3.html","b1_m4.html","b1_m5.html","b1_test.html",
+    "b2_m1.html","b2_m2.html","b2_m3.html","b2_m4.html","b2_m5.html","b2_test.html",
+    "c1_m1.html","c1_m2.html","c1_m3.html","c1_m4.html","c1_m5.html","c1_test.html",
+    "c2_m1.html","c2_m2.html","c2_m3.html","c2_m4.html","c2_m5.html","c2_test.html"
+  ];
+  const PASS_ADMIN = "Tedesco";
+  const file = decodeURIComponent(window.location.pathname).split("/").pop().toLowerCase();
+  const pos = ordine.indexOf(file);
+  if (pos === -1) return;
+
+  function getProg() {
+    return JSON.parse(localStorage.getItem("tedesco_prog") || "{}");
+  }
+
+  function isSbloccato() {
+    if (pos === 0) return true;
+    if (localStorage.getItem("tedesco_admin_all") === "1") return true;
+    const prog = getProg();
+    const prec = ordine[pos - 1];
+    return !!prog[prec] || !!prog[file];
+  }
+
+  // Blocca la pagina se il modulo precedente non è completato
+  if (!isSbloccato()) {
+    const precFile = ordine[pos - 1];
+    const overlay = document.createElement("div");
+    overlay.id = "lock-screen";
+    overlay.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;background:#0f172a;color:white;z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;box-sizing:border-box;text-align:center;";
+    overlay.innerHTML =
+      '<div style="background:#1e293b;padding:24px;border-radius:16px;max-width:400px;width:100%;box-shadow:0 10px 25px rgba(0,0,0,0.5);">' +
+      '<div style="font-size:3rem;margin-bottom:10px;">🔒</div>' +
+      '<h2 style="color:white;border:none;margin:0 0 10px 0;">Modulo Bloccato</h2>' +
+      '<p style="color:#cbd5e1;font-size:0.95rem;line-height:1.4;margin-bottom:18px;">Per accedere a questa lezione devi prima completare correttamente il modulo precedente (<b>' + precFile.replace(".html", "").toUpperCase() + '</b>).</p>' +
+      '<a href="' + precFile + '" style="display:block;background:#2563eb;color:white;text-decoration:none;padding:12px;border-radius:8px;font-weight:bold;margin-bottom:10px;">⬅️ Vai al modulo precedente</a>' +
+      '<a href="index.html" style="display:block;background:#475569;color:white;text-decoration:none;padding:10px;border-radius:8px;font-weight:bold;margin-bottom:18px;font-size:0.9rem;">🏠 Torna all\'Indice</a>' +
+      '<div style="border-top:1px solid #334155;padding-top:14px;">' +
+      '<p style="font-size:0.85rem;color:#94a3b8;margin:0 0 8px 0;">Accesso Amministratore:</p>' +
+      '<input type="password" id="admin-pwd" placeholder="Inserisci parola chiave..." style="width:100%;padding:10px;border-radius:8px;border:none;margin-bottom:8px;box-sizing:border-box;font-size:0.95rem;">' +
+      '<button onclick="sbloccaAdmin()" style="width:100%;background:#16a34a;color:white;border:none;padding:10px;border-radius:8px;font-weight:bold;">🔓 Sblocca Modulo</button>' +
+      '<div id="admin-err" style="color:#f87171;font-size:0.85rem;margin-top:6px;font-weight:bold;"></div>' +
+      '</div></div>';
+    document.body.appendChild(overlay);
+
+    window.sbloccaAdmin = function() {
+      const val = document.getElementById("admin-pwd").value;
+      if (val === PASS_ADMIN) {
+        const prog = getProg();
+        prog[ordine[pos - 1]] = true;
+        localStorage.setItem("tedesco_prog", JSON.stringify(prog));
+        document.getElementById("lock-screen").remove();
+        aggiornaNextBtn();
+      } else {
+        document.getElementById("admin-err").innerText = "❌ Parola chiave errata.";
+      }
+    };
+  }
+
+  // Blocca/Sblocca il tasto "Prossimo Modulo ➡️" in basso
+  function aggiornaNextBtn() {
+    const nav = document.getElementById("auto-nav");
+    if (!nav || pos >= ordine.length - 1) return;
+    const links = nav.querySelectorAll("a");
+    const nextFile = ordine[pos + 1];
+    const prog = getProg();
+    const aperto = !!prog[file] || localStorage.getItem("tedesco_admin_all") === "1";
+
+    for (let i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("href") === nextFile || links[i].dataset.next === "1") {
+        links[i].dataset.next = "1";
+        if (aperto) {
+          links[i].setAttribute("href", nextFile);
+          links[i].style.background = "#16a34a";
+          links[i].innerHTML = "Prossimo Modulo ➡️";
+          links[i].onclick = null;
+        } else {
+          links[i].removeAttribute("href");
+          links[i].style.background = "#94a3b8";
+          links[i].innerHTML = "🔒 Completa per sbloccare";
+          links[i].onclick = function(e) {
+            e.preventDefault();
+            alert("Completa prima l'esercizio di sintassi (o segna il modulo come completato) per sbloccare il modulo successivo!");
+          };
+        }
+      }
+    }
+  }
+
+  // Aggiorna lo stato quando si risolve l'esercizio o si clicca sul pulsante completato
+  const oldCheck2 = window.checkSentence;
+  if (typeof oldCheck2 === "function") {
+    window.checkSentence = function() {
+      oldCheck2();
+      setTimeout(aggiornaNextBtn, 50);
+    };
+  }
+  const oldToggle = window.toggleProg;
+  if (typeof oldToggle === "function") {
+    window.toggleProg = function() {
+      oldToggle();
+      aggiornaNextBtn();
+    };
+  }
+
+  aggiornaNextBtn();
+})();
+</script>
+<script>
+(function() {
+  function parlaParola(parola) {
+    const pulita = parola.replace(/[.,!?;:"„“()–—]/g, "").trim();
+    if (!pulita || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(pulita);
+    u.lang = "de-DE";
+    u.rate = 0.25;
+    window.speechSynthesis.speak(u);
+  }
+
+  function rendiCliccabile(el) {
+    if (!el || el.dataset.wordReady) return;
+    el.dataset.wordReady = "1";
+    const testo = el.innerText;
+    const parti = testo.split(/(\s+)/);
+    el.innerHTML = "";
+    parti.forEach(function(p) {
+      if (/\S/.test(p) && p !== "🇩🇪") {
+        const sp = document.createElement("span");
+        sp.innerText = p;
+        sp.style.cssText = "cursor:pointer;border-bottom:1px dotted #94a3b8;border-radius:4px;padding:0 1px;";
+        sp.onclick = function(e) {
+          e.stopPropagation();
+          sp.style.background = "#fef08a";
+          setTimeout(function() { sp.style.background = "transparent"; }, 450);
+          parlaParola(p);
+        };
+        el.appendChild(sp);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  }
+
+  // 1. Applica a Punto 2 (Lettura) e Punto 5 (Pronuncia)
+  rendiCliccabile(document.getElementById("reading-text"));
+  rendiCliccabile(document.getElementById("target-phrase"));
+
+  // 2. Applica alle frasi tedesche nella sezione Conversazione
+  const paragrafi = document.querySelectorAll(".card p");
+  for (let i = 0; i < paragrafi.length; i++) {
+    if (paragrafi[i].innerText.indexOf("🇩🇪") !== -1) {
+      rendiCliccabile(paragrafi[i]);
+    }
+  }
+
+  // 3. Applica alle singole tessere del Punto 4 (Costruisci la frase)
+  const wb = document.getElementById("word-bank");
+  const sb = document.getElementById("sentence-box");
+  [wb, sb].forEach(function(box) {
+    if (!box) return;
+    box.addEventListener("click", function(e) {
+      if (e.target && e.target.classList.contains("word-chip")) {
+        parlaParola(e.target.innerText);
+      }
+    }, true);
+  });
+})();
+</script>
+<script>
+(function() {
+  var f = decodeURIComponent(window.location.pathname).split("/").pop().toLowerCase();
+  var db = {
+    "b2_m4.html": {
+      t: "🏥 Medico (TELC B2): Terapie e consenso del paziente",
+      r: "Viele Patienten haben Angst vor Nebenwirkungen. Die Ärztin weist ausdrücklich darauf hin, dass der Erfolg der Therapie von einer regelmäßigen Einnahme abhängt.",
+      ri: "Molti pazienti hanno paura degli effetti collaterali. La dottoressa sottolinea espressamente che il successo della terapia dipende da un'assunzione regolare.",
+      q: "Il successo della terapia dipende dall'assunzione regolare del farmaco.", ok: true,
+      fit: "Dipende da una diagnosi rapida.", fde: "Es hängt von einer schnellen Diagnose ab.", w: ["ab.", "Diagnose", "Es", "von", "hängt", "schnellen", "einer"],
+      p: "Die Ärztin weist ausdrücklich auf mögliche Nebenwirkungen hin.", pi: "La dottoressa segnala espressamente possibili effetti collaterali.",
+      cd: "Womit müssen wir bei dieser Behandlung rechnen? – Mit leichter Müdigkeit.", ci: "Cosa dobbiamo aspettarci con questo trattamento? – Una leggera stanchezza."
+    },
+    "b2_m5.html": {
+      t: "💼 Business (Goethe B2): Previsioni e scadenze",
+      r: "Bis zum Ende des Quartals dürfte der Umsatz deutlich gestiegen sein. Die Geschäftsleitung muss die neuen Budgets inzwischen genehmigt haben.",
+      ri: "Entro la fine del trimestre il fatturato dovrebbe essere aumentato sensibilmente. La direzione aziendale deve aver nel frattempo approvato i nuovi budget.",
+      q: "Il fatturato dovrebbe calare entro la fine del trimestre.", ok: false,
+      fit: "Il contratto dovrebbe essere firmato.", fde: "Der Vertrag dürfte unterschrieben sein.", w: ["sein.", "Vertrag", "Der", "unterschrieben", "dürfte"],
+      p: "Bis Ende des Quartals dürfte der Umsatz gestiegen sein.", pi: "Entro fine trimestre il fatturato dovrebbe essere aumentato.",
+      cd: "Wann wird die Bilanz vorliegen? – Sie müsste morgen fertig sein.", ci: "Quando sarà pronto il bilancio? – Dovrebbe essere pronto domani."
+    },
+    "b2_test.html": {
+      t: "🎓 Simulazione Goethe/TELC B2: Sanità & Management",
+      r: "Trotz strenger Hygienevorschriften kam es in der Klinik zu Verzögerungen. Nachdem der Vorstand reagiert hatte, wurden neue Prozesse eingeführt.",
+      ri: "Nonostante le rigide norme igieniche in clinica si sono verificati ritardi. Dopo che il consiglio ebbe reagito, furono introdotti nuovi processi.",
+      q: "Sono stati introdotti nuovi processi dopo la reazione del consiglio.", ok: true,
+      fit: "Ci concentriamo sulla qualità.", fde: "Wir konzentrieren uns auf die Qualität.", w: ["Qualität.", "uns", "Wir", "die", "konzentrieren", "auf"],
+      p: "Trotz strenger Vorschriften wurden neue Prozesse eingeführt.", pi: "Nonostante le rigide norme sono stati introdotti nuovi processi.",
+      cd: "Sind Sie mit dem Ergebnis zufrieden? – Ja, es übertrifft unsere Erwartungen.", ci: "È soddisfatto del risultato? – Sì, supera le nostre aspettative."
+    }
+  };
+
+  var d = db[f];
+  if (!d) return;
+
+  function spWord(txt) {
+    var cl = txt.replace(/[.,!?;:"„“()–—]/g, "").trim();
+    if (!cl || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(cl);
+    u.lang = "de-DE"; u.rate = 0.25;
+    window.speechSynthesis.speak(u);
+  }
+
+  function spClickable(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var parts = el.innerText.split(/(\s+)/);
+    el.innerHTML = "";
+    parts.forEach(function(p) {
+      if (/\S/.test(p) && p !== "🇩🇪" && p !== "–") {
+        var sp = document.createElement("span");
+        sp.innerText = p;
+        sp.style.cssText = "cursor:pointer;border-bottom:1px dotted #94a3b8;border-radius:4px;padding:0 1px;";
+        sp.onclick = function(e) {
+          e.stopPropagation();
+          sp.style.background = "#fef08a";
+          setTimeout(function() { sp.style.background = "transparent"; }, 450);
+          spWord(p);
+        };
+        el.appendChild(sp);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  }
+
+  var c = document.createElement("div");
+  c.className = "card";
+  c.style.borderTop = "4px solid #0284c7";
+  c.innerHTML = "<h2 style='color:#0369a1;'>🌟 " + d.t + "</h2>" +
+    "<p><b>2. Lettura:</b> <span id='sp-r'>" + d.r + "</span></p>" +
+    "<button onclick='spSay(\"sp-r\")'>🔊 Ascolta</button> <button onclick='spTog(\"sp-t1\")' style='background:#0284c7;'>🇮🇹 Traduci</button>" +
+    "<div id='sp-t1' style='display:none;background:#e0f2fe;padding:8px;margin-top:6px;border-radius:6px;'>" + d.ri + "</div>" +
+    "<p style='margin-top:12px;'><b>3. Vero/Falso:</b> " + d.q + "</p>" +
+    "<button onclick='spVf(true)'>Vero</button> <button onclick='spVf(false)'>Falso</button><div id='sp-vfb' class='feedback'></div>" +
+    "<p style='margin-top:12px;'><b>4. Frase:</b> <i>" + d.fit + "</i></p>" +
+    "<div id='sp-sb' class='sentence-box'></div><div id='sp-wb' class='word-bank'></div>" +
+    "<button class='btn-success' onclick='spChk()'>Verifica</button> <button class='btn-outline' onclick='spRst()'>Azzera</button><div id='sp-ofb' class='feedback'></div>" +
+    "<p style='margin-top:12px;'><b>5. Pronuncia:</b> <span id='sp-p' style='font-weight:bold;'>" + d.p + "</span></p>" +
+    "<button onclick='spSay(\"sp-p\")'>🔊 Ascolta</button> <button class='btn-success' onclick='spMic()'>🎤 Parla</button> <button onclick='spTog(\"sp-t2\")' style='background:#0284c7;'>🇮🇹 Traduci</button>" +
+    "<div id='sp-t2' style='display:none;background:#e0f2fe;padding:8px;margin-top:6px;border-radius:6px;'>" + d.pi + "</div><div id='sp-mfb' class='feedback'></div>" +
+    "<div style='background:#f8fafc;padding:8px;margin-top:12px;border-left:4px solid #0284c7;'><b>💬 Dialogo:</b><br><span id='sp-c'>🇩🇪 " + d.cd + "</span><br><small>🇮🇹 " + d.ci + "</small><br><button onclick='spSay(\"sp-c\")' style='margin-top:4px;padding:5px 8px;font-size:0.8rem;'>🔊 Ascolta</button></div>";
+
+  var nav = document.getElementById("auto-nav");
+  if (nav) nav.parentNode.insertBefore(c, nav); else document.body.appendChild(c);
+
+  spClickable("sp-r"); spClickable("sp-p"); spClickable("sp-c");
+
+  window.spSay = function(id) { if (typeof speakText === "function") speakText(document.getElementById(id).innerText.replace("🇩🇪", "").trim()); };
+  window.spTog = function(id) { var e = document.getElementById(id); e.style.display = e.style.display === "none" ? "block" : "none"; };
+  window.spVf = function(a) { var fb = document.getElementById("sp-vfb"); fb.innerHTML = a === d.ok ? "✅ Esatto!" : "❌ Sbagliato."; fb.className = a === d.ok ? "feedback ok" : "feedback err"; };
+
+  var bk = d.w.slice(), bt = [];
+  function rnd() {
+    var b = document.getElementById("sp-wb"), s = document.getElementById("sp-sb");
+    b.innerHTML = ""; s.innerHTML = "";
+    bk.forEach(function(w, i) { var x = document.createElement("span"); x.className = "word-chip"; x.innerText = w; x.onclick = function() { spWord(w); bt.push(w); bk.splice(i, 1); rnd(); }; b.appendChild(x); });
+    bt.forEach(function(w, i) { var x = document.createElement("span"); x.className = "word-chip"; x.style.background = "#0f172a"; x.innerText = w; x.onclick = function() { spWord(w); bk.push(w); bt.splice(i, 1); rnd(); }; s.appendChild(x); });
+  }
+  window.spChk = function() { var fb = document.getElementById("sp-ofb"); if (bt.join(" ") === d.fde) { fb.innerHTML = "✅ Perfetto!"; fb.className = "feedback ok"; } else { fb.innerHTML = "❌ Riprova: " + d.fde; fb.className = "feedback err"; } };
+  window.spRst = function() { bk = d.w.slice(); bt = []; document.getElementById("sp-ofb").innerHTML = ""; rnd(); };
+  window.spMic = function() {
+    var fb = document.getElementById("sp-mfb"), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { fb.innerHTML = "⚠️ Microfono non supportato."; return; }
+    var r = new SR(); r.lang = "de-DE"; fb.innerHTML = "🎙️ Parla ora...";
+    r.onresult = function(e) { var tr = e.results.item(0).item(0).transcript; fb.innerHTML = "Ho capito: " + tr; fb.className = "feedback ok"; };
+    r.start();
+  };
+  rnd();
+})();
+</script>
+
+</body>
+</html>

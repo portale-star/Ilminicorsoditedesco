@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tedesco • Verbi Irregolari & Preposizioni</title>
+<style>
+  body { font-family: sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 15px; }
+  .header { background: #0f172a; color: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; text-align: center; }
+  .header h1 { margin: 0; font-size: 1.3rem; }
+  .header p { margin: 5px 0 0 0; font-size: 0.9rem; color: #cbd5e1; }
+  .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; }
+  h2 { margin-top: 0; font-size: 1.1rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  input { width: 100%; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; box-sizing: border-box; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { background: #1e293b; color: white; text-align: left; padding: 8px 6px; }
+  td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .speak-btn { background: #2563eb; color: white; border: none; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; }
+  .prep-box { background: #f8fafc; border-left: 4px solid #2563eb; padding: 10px; margin-bottom: 10px; font-size: 0.92rem; line-height: 1.4; }
+  .prep-dat { border-left-color: #059669; }
+  .prep-mix { border-left-color: #d97706; }
+  .prep-gen { border-left-color: #7e22ce; }
+  .back-btn { display: block; text-align: center; background: #334155; color: white; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: bold; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 Risorse Extra (A1 – C2)</h1>
+  <p>Verbi Irregolari Audio & Tavola delle Preposizioni</p>
+</div>
+
+<!-- SEZIONE 1: VERBI IRREGOLARI -->
+<div class="card">
+  <h2>1. Glossario Verbi Irregolari (Tocca 🔊 per ascoltare)</h2>
+  <input type="text" id="search-verb" onkeyup="filterVerbs()" placeholder="🔍 Cerca verbo in tedesco o italiano...">
+  <div style="overflow-x:auto;">
+    <table id="verb-table">
+      <thead>
+        <tr>
+          <th>Infinito</th>
+          <th>Präteritum</th>
+          <th>Perfekt</th>
+          <th>Audio</th>
+        </tr>
+      </thead>
+      <tbody id="verb-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SEZIONE 2: PREPOSIZIONI -->
+<div class="card">
+  <h2>2. Tavola delle Preposizioni e Casi</h2>
+  
+  <div class="prep-box">
+    <strong>🔵 Sempre con ACCUSATIVO (der → den, ein → einen):</strong><br>
+    <b>durch</b> (attraverso), <b>für</b> (per), <b>gegen</b> (contro), <b>ohne</b> (senza), <b>um</b> (attorno a / alle ore).<br>
+    <em>Es:</em> Das Geschenk ist <b>für meinen</b> Vater.
+  </div>
+
+  <div class="prep-box prep-dat">
+    <strong>🟢 Sempre con DATIVO (der/das → dem, die → der, Pl. → den + -n):</strong><br>
+    <b>aus</b> (da/di), <b>außer</b> (eccetto), <b>bei</b> (presso), <b>mit</b> (con), <b>nach</b> (verso/dopo), <b>seit</b> (da - tempo), <b>von</b> (da/di), <b>zu</b> (a/verso), <b>gegenüber</b> (di fronte a).<br>
+    <em>Es:</em> Ich fahre <b>mit dem</b> Zug <b>zur</b> (zu der) Arbeit.
+  </div>
+
+  <div class="prep-box prep-mix">
+    <strong>🟠 Preposizioni MISTE (Wechselpräpositionen):</strong><br>
+    <b>an, auf, hinter, in, neben, über, unter, vor, zwischen</b><br>
+    • <b>Moto a luogo (Wohin? → Dove vai?) = ACCUSATIVO:</b> Ich lege das Buch <b>auf den</b> Tisch.<br>
+    • <b>Stato in luogo (Wo? → Dove sei?) = DATIVO:</b> Das Buch liegt <b>auf dem</b> Tisch.
+  </div>
+
+  <div class="prep-box prep-gen">
+    <strong>🟣 Preposizioni con GENITIVO (der/das → des + -s, die/Pl. → der):</strong><br>
+    <b>wegen</b> (a causa di), <b>trotz</b> (nonostante), <b>während</b> (durante), <b>aufgrund</b> (in seguito a), <b>statt / anstatt</b> (invece di), <b>infolge</b> (per effetto di).<br>
+    <em>Es:</em> <b>Trotz des</b> starken Regen<b>s</b> gehen wir spazieren.
+  </div>
+</div>
+
+<!-- SEZIONE 3: TABELLA DECLINAZIONE ARTICOLI -->
+<div class="card">
+  <h2>3. Tabella Rapida degli Articoli Determinativi</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Caso</th>
+        <th>Masch.</th>
+        <th>Femm.</th>
+        <th>Neutro</th>
+        <th>Plurale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Nominativo</strong> (Sogg.)</td><td>der</td><td>die</td><td>das</td><td>die</td></tr>
+      <tr><td><strong>Accusativo</strong> (Ogg.)</td><td><b>den</b></td><td>die</td><td>das</td><td>die</td></tr>
+      <tr><td><strong>Dativo</strong> (Termine)</td><td><b>dem</b></td><td><b>der</b></td><td><b>dem</b></td><td><b>den (+n)</b></td></tr>
+      <tr><td><strong>Genitivo</strong> (Spec.)</td><td><b>des (+s)</b></td><td><b>der</b></td><td><b>des (+s)</b></td><td><b>der</b></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<a href="index.html" class="back-btn">⬅️ Torna all'Indice Generale (A1–C2)</a>
+
+<script>
+const verbs = [
+  { inf: "sein (essere)", prat: "war", perf: "ist gewesen" },
+  { inf: "haben (avere)", prat: "hatte", perf: "hat gehabt" },
+  { inf: "werden (diventare)", prat: "wurde", perf: "ist geworden" },
+  { inf: "gehen (andare)", prat: "ging", perf: "ist gegangen" },
+  { inf: "kommen (venire)", prat: "kam", perf: "ist gekommen" },
+  { inf: "fahren (andare/guidare)", prat: "fuhr", perf: "ist gefahren" },
+  { inf: "fliegen (volare)", prat: "flog", perf: "ist geflogen" },
+  { inf: "essen (mangiare)", prat: "aß", perf: "hat gegessen" },
+  { inf: "trinken (bere)", prat: "trank", perf: "hat getrunken" },
+  { inf: "schlafen (dormire)", prat: "schlief", perf: "hat geschlafen" },
+  { inf: "sprechen (parlare)", prat: "sprach", perf: "hat gesprochen" },
+  { inf: "lesen (leggere)", prat: "las", perf: "hat gelesen" },
+  { inf: "schreiben (scrivere)", prat: "schrieb", perf: "hat geschrieben" },
+  { inf: "sehen (vedere)", prat: "sah", perf: "hat gesehen" },
+  { inf: "geben (dare)", prat: "gab", perf: "hat gegeben" },
+  { inf: "nehmen (prendere)", prat: "nahm", perf: "hat genommen" },
+  { inf: "finden (trovare)", prat: "fand", perf: "hat gefunden" },
+  { inf: "helfen (aiutare)", prat: "half", perf: "hat geholfen" },
+  { inf: "bleiben (restare)", prat: "blieb", perf: "ist geblieben" },
+  { inf: "wissen (sapere)", prat: "wusste", perf: "hat gewusst" },
+  { inf: "denken (pensare)", prat: "dachte", perf: "hat gedacht" },
+  { inf: "bringen (portare)", prat: "brachte", perf: "hat gebracht" },
+  { inf: "entscheiden (decidere)", prat: "entschied", perf: "hat entschieden" },
+  { inf: "verstehen (capire)", prat: "verstand", perf: "hat verstanden" },
+  { inf: "treffen (incontrare)", prat: "traf", perf: "hat getroffen" }
+];
+
+function renderVerbs(list) {
+  const tbody = document.getElementById('verb-body');
+  tbody.innerHTML = '';
+  for (let i = 0; i < list.length; i++) {
+    const v = list[i];
+    const cleanInf = v.inf.split(' (')[0];
+    const fullPhrase = cleanInf + ", " + v.prat + ", " + v.perf;
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td><strong>' + v.inf + '</strong></td>' +
+                   '<td>' + v.prat + '</td>' +
+                   '<td>' + v.perf + '</td>' +
+                   '<td><button class="speak-btn" onclick="speakVerb(\'' + fullPhrase + '\')">🔊</button></td>';
+    tbody.appendChild(tr);
+  }
+}
+
+function filterVerbs() {
+  const q = document.getElementById('search-verb').value.toLowerCase();
+  const filtered = [];
+  for (let i = 0; i < verbs.length; i++) {
+    if (verbs[i].inf.toLowerCase().indexOf(q) !== -1 ||
+        verbs[i].prat.toLowerCase().indexOf(q) !== -1 ||
+        verbs[i].perf.toLowerCase().indexOf(q) !== -1) {
+      filtered.push(verbs[i]);
+    }
+  }
+  renderVerbs(filtered);
+}
+
+function speakVerb(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.85;
+  window.speechSynthesis.speak(u);
+}
+
+renderVerbs(verbs);
+</script>
+<div style="position:sticky; bottom:10px; margin-top:15px;">
+  <button onclick="chiudiExtra()" style="width:100%; background:#dc2626; color:white; border:none; padding:14px; border-radius:10px; font-size:1rem; font-weight:bold; box-shadow:0 4px 10px rgba(0,0,0,0.25);">✖️ Chiudi e torna al modulo</button>
+</div>
+<script>
+function chiudiExtra() {
+  const precedente = localStorage.getItem("ultimo_modulo");
+  if (precedente && precedente !== "" && precedente !== "extra.html") {
+    window.location.href = precedente;
+  } else {
+    window.location.href = "index.html";
+  }
+}
+</script>
+<script>
+(function() {
+  const diz = {
+    // Verbi: Infinito, Präteritum, Perfekt
+    "sein": "essere", "war": "era / fu", "gewesen": "stato",
+    "haben": "avere", "hatte": "aveva / ebbe", "gehabt": "avuto",
+    "werden": "diventare", "wurde": "divenne", "geworden": "diventato",
+    "gehen": "andare", "ging": "andò", "gegangen": "andato",
+    "kommen": "venire", "kam": "venne", "gekommen": "venuto",
+    "fahren": "andare / guidare", "fuhr": "andò / guidò", "gefahren": "andato / guidato",
+    "fliegen": "volare", "flog": "volò", "geflogen": "volato",
+    "essen": "mangiare", "aß": "mangiò", "gegessen": "mangiato",
+    "trinken": "bere", "trank": "bevve", "getrunken": "bevuto",
+    "schlafen": "dormire", "schlief": "dormì", "geschlafen": "dormito",
+    "sprechen": "parlare", "sprach": "parlò", "gesprochen": "parlato",
+    "lesen": "leggere", "las": "lesse", "gelesen": "letto",
+    "schreiben": "scrivere", "schrieb": "scrisse", "geschrieben": "scritto",
+    "sehen": "vedere", "sah": "vide", "gesehen": "visto",
+    "geben": "dare", "gab": "dette / diede", "gegeben": "dato",
+    "nehmen": "prendere", "nahm": "prese", "genommen": "preso",
+    "finden": "trovare", "fand": "trovò", "gefunden": "trovato",
+    "helfen": "aiutare", "half": "aiutò", "geholfen": "aiutato",
+    "bleiben": "restare", "blieb": "restò", "geblieben": "restato",
+    "wissen": "sapere", "wusste": "seppe", "gewusst": "saputo",
+    "denken": "pensare", "dachte": "pensò", "gedacht": "pensato",
+    "bringen": "portare", "brachte": "portò", "gebracht": "portato",
+    "entscheiden": "decidere", "entschied": "decise", "entschieden": "deciso",
+    "verstehen": "capire", "verstand": "capì", "verstanden": "capito",
+    "treffen": "incontrare", "traf": "incontrò", "getroffen": "incontrato",
+    "ist": "è (ausiliare)", "hat": "ha (ausiliare)",
+    // Preposizioni e parole degli esempi
+    "durch": "attraverso", "für": "per", "gegen": "contro", "ohne": "senza", "um": "attorno a / alle",
+    "aus": "da / fuori da", "außer": "eccetto", "bei": "presso", "mit": "con", "nach": "verso / dopo",
+    "seit": "da (tempo)", "von": "da / di", "zu": "a / verso", "zur": "alla (zu + der)", "gegenüber": "di fronte a",
+    "an": "a / su (verticale)", "auf": "su (orizzontale)", "hinter": "dietro", "in": "in / dentro",
+    "neben": "accanto a", "über": "sopra", "unter": "sotto", "vor": "davanti a / prima di", "zwischen": "tra / fra",
+    "wegen": "a causa di", "trotz": "nonostante", "während": "durante", "aufgrund": "in seguito a",
+    "statt": "invece di", "anstatt": "invece di", "infolge": "per effetto di",
+    "das": "il / lo (neutro)", "der": "il / lo (masch.)", "die": "la / le / i", "den": "il / lo (acc.)",
+    "dem": "al / dal (dat.)", "des": "del (gen.)", "ein": "un / uno", "einen": "un / uno (acc.)",
+    "geschenk": "regalo", "meinen": "mio (acc.)", "vater": "padre", "ich": "io", "fahre": "vado / guido",
+    "zug": "treno", "arbeit": "lavoro", "lege": "metto / poso", "buch": "libro", "tisch": "tavolo",
+    "liegt": "si trova / giace", "starken": "forte (gen.)", "regens": "pioggia (gen.)",
+    "gehen": "andiamo", "wir": "noi", "spazieren": "a passeggiare"
+  };
+
+  // Crea la finestrella popup fluttuante
+  const tip = document.createElement("div");
+  tip.id = "word-tooltip";
+  tip.style.cssText = "position:fixed;display:none;background:#0f172a;color:#f8fafc;padding:7px 12px;border-radius:8px;font-size:0.9rem;font-weight:bold;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.3);pointer-events:none;border:1px solid #38bdf8;";
+  document.body.appendChild(tip);
+  let timerTip = null;
+
+  function toccaParola(parola, targetEl) {
+    const pulita = parola.replace(/[.,!?;:"„“()–—+]/g, "").trim();
+    if (!pulita) return;
+
+    // 1. Pronuncia lenta a 0.25x
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(pulita);
+      u.lang = "de-DE";
+      u.rate = 0.25;
+      window.speechSynthesis.speak(u);
+    }
+
+    // 2. Mostra finestrella traduzione
+    const tr = diz[pulita.toLowerCase()];
+    tip.innerHTML = tr ? ("🇩🇪 " + pulita + " → 🇮🇹 " + tr) : ("🇩🇪 " + pulita);
+    tip.style.display = "block";
+
+    const rect = targetEl.getBoundingClientRect();
+    let topPos = rect.top - 42;
+    if (topPos < 10) topPos = rect.bottom + 8;
+    let leftPos = Math.min(Math.max(10, rect.left), window.innerWidth - 220);
+
+    tip.style.top = topPos + "px";
+    tip.style.left = leftPos + "px";
+
+    clearTimeout(timerTip);
+    timerTip = setTimeout(function() { tip.style.display = "none"; }, 2200);
+  }
+
+  function trasformaNodo(nodo) {
+    if (nodo.nodeType === 3) {
+      const txt = nodo.nodeValue;
+      // Salta il testo italiano tra parentesi nella prima colonna dei verbi
+      if (!txt || !/\S/.test(txt) || txt.trim().charAt(0) === "(") return;
+      const frag = document.createDocumentFragment();
+      const parti = txt.split(/(\s+)/);
+      parti.forEach(function(p) {
+        if (/\S/.test(p) && !/^\(.*\)$/.test(p) && p !== "→" && p !== ":") {
+          const sp = document.createElement("span");
+          sp.innerText = p;
+          sp.style.cssText = "cursor:pointer;border-bottom:1px dotted #64748b;border-radius:3px;padding:0 1px;";
+          sp.onclick = function(e) {
+            e.stopPropagation();
+            sp.style.background = "#fef08a";
+            setTimeout(function() { sp.style.background = "transparent"; }, 450);
+            toccaParola(p, sp);
+          };
+          frag.appendChild(sp);
+        } else {
+          frag.appendChild(document.createTextNode(p));
+        }
+      });
+      nodo.parentNode.replaceChild(frag, nodo);
+    } else if (nodo.nodeType === 1 && nodo.tagName !== "BUTTON" && nodo.tagName !== "INPUT" && nodo.tagName !== "TH") {
+      Array.from(nodo.childNodes).forEach(trasformaNodo);
+    }
+  }
+
+  // Applica alla tabella dei verbi, ai box delle preposizioni e alla tabella articoli
+  function attivaSuTutto() {
+    const celleVerbi = document.querySelectorAll("#verb-body td");
+    celleVerbi.forEach(trasformaNodo);
+
+    const boxPrep = document.querySelectorAll(".prep-box");
+    boxPrep.forEach(function(box) {
+      // Trasforma solo i tag <b> (preposizioni) e <em> (esempi tedeschi)
+      box.querySelectorAll("b, em").forEach(trasformaNodo);
+    });
+
+    const celleArt = document.querySelectorAll(".card:nth-of-type(3) tbody td:not(:first-child)");
+    celleArt.forEach(trasformaNodo);
+  }
+
+  // Aggancia anche la ricerca dei verbi per mantenere il tocco attivo quando filtri
+  const oldRender = window.renderVerbs;
+  if (typeof oldRender === "function") {
+    window.renderVerbs = function(list) {
+      oldRender(list);
+      document.querySelectorAll("#verb-body td").forEach(trasformaNodo);
+    };
+  }
+
+  attivaSuTutto();
+})();
+</script>
+<script>
+(function() {
+  // 1. Dizionario specifico con casi grammaticali per gli articoli
+  const infoArticoli = {
+    "der": "il / lo (Masch. Nom. o Femm. Dat./Gen. o Pl. Gen.)",
+    "die": "la / le / i / gli (Femm. Nom./Acc. o Pl. Nom./Acc.)",
+    "das": "il / lo (Neutro Nom./Acc.)",
+    "den": "il / lo (Masch. Acc.) o ai / agli / alle (Pl. Dat.)",
+    "dem": "al / dal / nel (Masch./Neutro Dat.)",
+    "des": "del / dello (Masch./Neutro Gen.)"
+  };
+
+  // 2. Recupera o crea la finestrella popup
+  let tip = document.getElementById("word-tooltip");
+  if (!tip) {
+    tip = document.createElement("div");
+    tip.id = "word-tooltip";
+    tip.style.cssText = "position:fixed;display:none;background:#0f172a;color:#f8fafc;padding:8px 12px;border-radius:8px;font-size:0.9rem;font-weight:bold;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.35);pointer-events:none;border:1px solid #38bdf8;max-width:260px;";
+    document.body.appendChild(tip);
+  }
+  let timerArt = null;
+
+  function attivaArticolo(parola, el) {
+    // Rimuove eventuali suffissi tra parentesi come (+n) o (+s) per la pronuncia
+    const pulita = parola.replace(/\(.*\)/g, "").replace(/[^a-zA-ZäöüÄÖÜß]/g, "").trim();
+    if (!pulita) return;
+
+    // Pronuncia a 0.25x
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(pulita);
+      u.lang = "de-DE";
+      u.rate = 0.25;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Mostra traduzione e caso
+    const desc = infoArticoli[pulita.toLowerCase()];
+    tip.innerHTML = desc ? ("🇩🇪 <b>" + pulita + "</b><br>🇮🇹 " + desc) : ("🇩🇪 " + pulita);
+    tip.style.display = "block";
+
+    const rect = el.getBoundingClientRect();
+    let topPos = rect.top - 58;
+    if (topPos < 10) topPos = rect.bottom + 8;
+    let leftPos = Math.min(Math.max(10, rect.left - 20), window.innerWidth - 270);
+
+    tip.style.top = topPos + "px";
+    tip.style.left = leftPos + "px";
+
+    clearTimeout(timerArt);
+    timerArt = setTimeout(function() { tip.style.display = "none"; }, 2600);
+  }
+
+  // 3. Cerca la tabella specifica degli articoli cercando il testo "Nominativo"
+  const tabelle = document.querySelectorAll("table");
+  tabelle.forEach(function(tab) {
+    if (tab.innerText.indexOf("Nominativo") !== -1) {
+      const celle = tab.querySelectorAll("tbody td");
+      celle.forEach(function(td, idx) {
+        // Salta la prima colonna (quella con scritto Nominativo, Accusativo, ecc.)
+        if (td.cellIndex === 0) return;
+        
+        const testoOriginale = td.innerText.trim();
+        if (!testoOriginale) return;
+
+        td.innerHTML = "";
+        const span = document.createElement("span");
+        span.innerText = testoOriginale;
+        span.style.cssText = "cursor:pointer;display:inline-block;padding:4px 8px;background:#e0f2fe;color:#0369a1;border-radius:6px;font-weight:bold;border:1px solid #bae6fd;";
+        
+        span.onclick = function(e) {
+          e.stopPropagation();
+          span.style.background = "#fef08a";
+          setTimeout(function() { span.style.background = "#e0f2fe"; }, 450);
+          attivaArticolo(testoOriginale, span);
+        };
+        td.appendChild(span);
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
